@@ -13,14 +13,14 @@ with open("input.txt", "r") as f:
 day1in_int = [int(i) for i in day1in]
     
 frequency = Counter(day1in_int)
-most_common = frequency.most_common(3)
-part1_ans = int(most_common[0][0]) * int(most_common[1][0]) \
-    * int(most_common[2][0])
+sorted_freq = frequency.most_common()
+part1_ans = sorted_freq[0][0] * sorted_freq[1][0] \
+    * sorted_freq[2][0]
+    
 print(part1_ans)
 
-all_commons = frequency.most_common()
-N = len(all_commons)
-part2_ans = int(all_commons[-1][0]) * int(all_commons[N-2][0]) \
-    * int(all_commons[N-3][0])
+N = len(sorted_freq)
+part2_ans = sorted_freq[-1][0] * sorted_freq[N-2][0] \
+    * sorted_freq[N-3][0]
     
 print(part2_ans)

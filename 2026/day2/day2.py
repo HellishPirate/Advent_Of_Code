@@ -8,7 +8,7 @@ Created on Wed Dec  2 10:10:39 2026
 with open("input.txt", "r") as f:
     day2in = f.readlines()
     
-program = day2in[0][:-1]
+program = day2in[0].strip()
 wp_series = "roygbv"
 
 def calculate_total_dist(program, series):

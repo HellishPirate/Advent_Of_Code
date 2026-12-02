@@ -15,7 +15,7 @@ def calculate_total_dist(program, series):
     distances = []
     wp_pointer = 0
     for i in range(len(program)):
-        distance = (series.index(program[i]) - wp_pointer) % 6
+        distance = (series.index(program[i]) - wp_pointer) % len(series)
         if distance == 0:
             distance = len(series)
         wp_pointer = series.index(program[i])

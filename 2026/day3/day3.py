@@ -19,7 +19,8 @@ for i in range(len(grid)):
     for j in range(len(tree_idx)-1):
         lengths = tree_idx[j+1:] - tree_idx[j]
         for k in lengths:
-            if (i + k < len(grid) and grid[i+k, tree_idx[j]] and
+            if (i + k < len(grid) and 
+                grid[i+k, tree_idx[j]] and
                 grid[i+k, tree_idx[j] + k]):
                 count += 1
 

@@ -17,31 +17,42 @@ for row in day4:
     for L in range(1, len(row)+1):
         idx_modL = idx % L
 
-        chars = []
         for i in range(len(idx_modL)):
             shared_idx = np.where(idx_modL == idx_modL[i])[0]
-            chars.append(set(row[j] for j in shared_idx if row[j] != "?"))
+            chars = set(row[j] for j in shared_idx if row[j] != "?")
             
-        if all(len(i) <= 1 for i in chars):
+            if len(chars) > 1:
+                cond = False
+                break
+            else:
+                cond = True 
+                
+        if cond:
             instructions += L
             break
-        
+
 print(f"Part 1: {instructions}")
 
+instructions = 0
 long_barcode = "".join(day4)
+idx = np.arange(len(long_barcode))
 for L in range(1, len(long_barcode)+1):
 
-    for i in range(L):
-        chars = set(long_barcode[i::L]) - {"?"}
+        idx_modL = idx % L
 
-        if len(chars) > 1:
-            cond = False
+        for i in range(len(idx_modL)):
+            shared_idx = np.where(idx_modL == idx_modL[i])[0]
+            chars = set(long_barcode[j] for j in shared_idx if\
+                        long_barcode[j] != "?")
+            
+            if len(chars) > 1:
+                cond = False
+                break
+            else:
+                cond = True 
+                
+        if cond:
+            instructions += L
             break
-        else:
-            cond = True
-
-    if cond:
-        instructions = L
-        break
 
 print(f"Part 2: {instructions}")

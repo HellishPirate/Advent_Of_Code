@@ -8,9 +8,8 @@ Created on Thu Dec  3 18:00:04 2026
 import numpy as np
 
 with open("input.txt", "r") as f:
-    day3 = f.readlines()
-    
-day3 = [row.strip() for row in day3]
+    day3 = f.read().split()
+
 grid = np.array([[char == "#" for char in row] for row in day3], dtype=bool)
 
 count = 0

@@ -8,7 +8,7 @@ Created on Tue Dec  1 12:45:27 2026
 from collections import Counter
 
 with open("input.txt", "r") as f:
-    day1in = f.readlines()
+    day1in = f.read().split()
     
 day1in_int = [int(i) for i in day1in]
     

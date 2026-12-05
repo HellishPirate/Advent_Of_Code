@@ -22,8 +22,8 @@ def calc_button(curr_val, button):
         result = curr_val // int(re.search(r"\d+", button).group())
         
     elif re.search("->", button):
-        replacement_num = re.findall(r"\d", button)[-1]
-        replaced_num = re.findall(r"\d", button)[0]
+        replacement_num = re.findall(r"\d+", button)[-1]
+        replaced_num = re.findall(r"\d+", button)[0]
         result = int(re.sub(replaced_num, replacement_num, str(curr_val)))
         
     elif re.search("oct", button):
